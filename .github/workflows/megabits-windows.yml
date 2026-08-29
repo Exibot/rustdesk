@@ -208,9 +208,13 @@ jobs:
         shell: bash
         run: |
           sed -i '/dpiAware/d' res/manifest.xml
+          # El exe debe llamarse megabits.exe ANTES de empaquetar: install_me
+          # copia sin renombrar (rename_exe_cmd solo corre en updates) y el
+          # servicio/registro/accesos apuntan a {app_name}.exe.
+          mv ./rustdesk/rustdesk.exe ./rustdesk/megabits.exe
           pushd ./libs/portable
           pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
+          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/megabits.exe
           popd
           mkdir -p ./SignOutput
           mv ./target/release/rustdesk-portable-packer.exe ./SignOutput/megabits-remote-${{ env.VERSION }}-x86_64.exe
